@@ -1715,7 +1715,7 @@ const MAIL_SEGMENTS = {
   'physio-campaign': { segment: 'physio', type: 'physio', key: 'physio_sequence', label: 'Fysiomail', plural: 'praktijken', search: 'Fysiopraktijken',
     gold: 'Amsterdam en Amstelveen, met kinder- of sportfocus.' },
   'club-campaign': { segment: 'club', type: 'sports_club', key: 'club_sequence', label: 'Clubmail', plural: 'clubs', search: 'Sportclubs',
-    gold: 'Amsterdam en Amstelveen, met jeugdafdeling of voetbal, tennis, hockey, handbal, basketbal, korfbal, atletiek e.d.' },
+    gold: 'Amsterdam en Amstelveen, met jeugdafdeling. Alleen voetbal, tennis, rugby, hockey, basketbal, handbal en atletiek.' },
   'retail-campaign': { segment: 'retail', type: 'retail', key: 'retail_sequence', label: 'Winkelmail', plural: 'winkels', search: 'Sportspeciaalzaken',
     gold: 'Amsterdam en Amstelveen, gericht op voetbal, hardlopen, schoenen of kinderen.' },
 }
@@ -1725,8 +1725,8 @@ const physioGroups = () => {
   const seg = mailSegment()
   return [
     ['gold', 'Gold Circle', seg.gold],
-    ['silver', 'Silver Circle', seg.segment === 'club' ? 'Overige clubs in Amsterdam en Amstelveen, plus alle voetbal-, hockey-, handbal-, basketbal- en tennisclubs van Nederland.' : `Overige ${seg.plural} in Amsterdam en Amstelveen.`],
-    ['national', 'Landelijk', seg.segment === 'club' ? 'Overige clubs buiten Amsterdam en Amstelveen.' : `Alle ${seg.plural} buiten Amsterdam en Amstelveen.`],
+    ['silver', 'Silver Circle', seg.segment === 'club' ? 'Overige clubs in Amsterdam en Amstelveen, plus alle clubs in deze sporten in de rest van Nederland.' : `Overige ${seg.plural} in Amsterdam en Amstelveen.`],
+    ['national', 'Landelijk', seg.segment === 'club' ? 'Vervalt voor clubs: alles buiten Amsterdam en Amstelveen zit in Silver.' : `Alle ${seg.plural} buiten Amsterdam en Amstelveen.`],
   ]
 }
 const PHYSIO_GROUP_LABELS = { gold: 'Gold Circle', silver: 'Silver Circle', national: 'Landelijk' }

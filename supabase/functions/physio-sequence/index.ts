@@ -19,11 +19,15 @@ const fromConfig = { from_email: "info@zolsolutions.nl", reply_to: "info@zolsolu
 // Drie doelgroepen met dezelfde reeks: elk een eigen Partner Scout-type, eigen teksten en eigen Gold-signalen.
 const SEGMENTS = {
   physio: { type: "physio", key: "physio_sequence", gold: /kinder|kids|jeugd|junior|sport|hielpijn|sever/i, sample: "Praktijk", fallback: "fysiotherapie" },
-  club: { type: "sports_club", key: "club_sequence", gold: /jeugd|junior|kids|voetbal|tennis|hockey|korfbal|handbal|atletiek|basketbal|turn|gymnastiek/i, sample: "Club", fallback: "sport" },
+  club: { type: "sports_club", key: "club_sequence", gold: /jeugd|junior|kids/i, sample: "Club", fallback: "sport" },
   retail: { type: "retail", key: "retail_sequence", gold: /voetbal|hardloop|running|run|schoen|kids|kinder|junior|voet|podo|bootfit/i, sample: "Winkel", fallback: "sportartikelen" },
 } as const
 type Segment = keyof typeof SEGMENTS
-const CLUB_SILVER_SPORTS = /voetbal|football|soccer|tennis|hockey|handbal|basketbal/i
+// Clubmail richt zich alleen op deze sporten; andere clubs (korfbal, zwemmen, squash enz.) doen niet mee.
+const CLUB_SPORTS = /voetbal|football|soccer|tennis|rugby|hockey|basketbal|handbal|handball|atletiek|athletics/i
+const CLUB_SILVER_SPORTS = CLUB_SPORTS
+const clubProfile = (lead: Lead) => [lead.name, lead.match_reason, lead.website, lead.email, ...(Array.isArray(lead.tags) ? lead.tags : [])].map(clean).join(" ")
+const isBlockedClub = (lead: Lead) => /ahbc\.nl/i.test(`${clean(lead.email)} ${clean(lead.website)}`) || /^ah\s*&\s*bc$/i.test(clean(lead.name))
 const segmentOf = (value: unknown): Segment => (clean(value) in SEGMENTS ? clean(value) : "physio") as Segment
 
 async function loadSettings(db: Db, segment: Segment = "physio") {
@@ -43,7 +47,7 @@ async function loadSettings(db: Db, segment: Segment = "physio") {
   return { enabledGroups, steps, leads, gold }
 }
 
-const isExcluded = (lead: Lead) => /smc\s*almere|sport\s*medisch\s*centrum\s*almere/i.test(clean(lead.name).replace(/[-–]/g, " ")) || /smcalmere\.nl/i.test(`${clean(lead.email)} ${clean(lead.website)}`)
+const isExcluded = (lead: Lead, segment: Segment = "physio") => (segment === "club" && (isBlockedClub(lead) || !CLUB_SPORTS.test(clubProfile(lead)))) || /smc\s*almere|sport\s*medisch\s*centrum\s*almere/i.test(clean(lead.name).replace(/[-–]/g, " ")) || /smcalmere\.nl/i.test(`${clean(lead.email)} ${clean(lead.website)}`)
 // Gold en Silver zijn alleen voor praktijken in Amsterdam en Amstelveen; alles daarbuiten is Landelijk.
 const isHomeArea = (lead: Lead) => /\b(amsterdam|amstelveen)\b/i.test(clean(lead.city))
 // Gold: kinder- of sportfocus (of handmatig gekozen) binnen Amsterdam/Amstelveen. Silver: overige praktijken daar. Landelijk: de rest.
@@ -156,6 +160,11 @@ async function processDue(db: Db, onlyGroup = "", segment: Segment = "physio") {
       counts.stopped++
       continue
     }
+    if (isExcluded(lead, segment)) {
+      await release(db, enrollment.id, { status: "stopped", error_message: "Valt buiten de doelgroep van deze reeks" })
+      counts.stopped++
+      continue
+    }
     if (stopStatuses.has(clean(lead.status))) {
       await release(db, enrollment.id, { status: "replied", error_message: "Gesprek of besluit staat in Partner Scout" })
       counts.stopped++
@@ -234,7 +243,7 @@ async function status(db: Db, segment: Segment = "physio") {
   // Een adres dat al in een andere reeks zit, telt ook als gemaild.
   const enrolledEmails = new Set((allEnrollments || []).map((row) => clean(row.email).toLowerCase()))
   const previous = await previousMailings(db, segment)
-  const practices = leads.filter((lead) => !isExcluded(lead)).map((lead) => {
+  const practices = leads.filter((lead) => !isExcluded(lead, segment)).map((lead) => {
     const email = clean(lead.email).toLowerCase()
     return {
       id: clean(lead.id), name: clean(lead.name), city: clean(lead.city), region: clean(lead.region) || "Onbekend",
@@ -321,7 +330,7 @@ Deno.serve(async (request) => {
       const rows = []
       for (const lead of leads) {
         const email = clean(lead.email).toLowerCase()
-        if ((!allReady && !wanted.has(clean(lead.id))) || lead.outreach_opt_out || isExcluded(lead) || !validEmail(email) || !inGroup(lead)) continue
+        if ((!allReady && !wanted.has(clean(lead.id))) || lead.outreach_opt_out || isExcluded(lead, segment) || !validEmail(email) || !inGroup(lead)) continue
         // Amsterdam en Amstelveen mogen een tweede keer, ook als de oude fysiomail ze al had; de nieuwe reeks nooit dubbel.
         if (takenLeads.has(clean(lead.id)) || enrolledEmails.has(email) || (!isHomeArea(lead) && oldMailings.has(email))) continue
         enrolledEmails.add(email)
