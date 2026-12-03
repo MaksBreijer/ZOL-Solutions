@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Stuur je ondernemersidee in voor de gastles van ZOL." />
+    <meta name="theme-color" content="#102b4a" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>Jouw idee — ZOL Solutions</title>
+  </head>
+  <body class="ideas-page">
+    <main class="ideas-shell">
+      <img class="ideas-logo" src="/media/zol-logo-v4.png" alt="ZOL Solutions" width="600" height="333" />
+      <p class="ideas-eyebrow">Gastles · jouw beurt</p>
+      <h1 class="ideas-title">Welk probleem wil jij oplossen?</h1>
+      <p class="ideas-lead">Iets uit sport, gamen, je bijbaan of je buurt waar je geld mee kunt verdienen. Je idee verschijnt meteen op het scherm.</p>
+      <form class="ideas-form" id="idea-form" novalidate>
+        <label class="ideas-label" for="idea-text">Jouw idee</label>
+        <textarea class="ideas-input" id="idea-text" name="idea" rows="4" maxlength="200" required placeholder="Bijvoorbeeld: scheenbeschermers die niet zakken"></textarea>
+        <p class="ideas-count" id="idea-count">0 / 200</p>
+        <label class="ideas-label" for="idea-name">Voornaam <span>(mag je leeg laten)</span></label>
+        <input class="ideas-input" id="idea-name" name="name" type="text" maxlength="30" autocomplete="given-name" />
+        <button class="ideas-button" id="idea-submit" type="submit">Verstuur idee →</button>
+        <p class="ideas-status" id="idea-status" aria-live="polite"></p>
+      </form>
+    </main>
+    <script type="module" src="/src/ideas.js"></script>
+  </body>
+</html>
