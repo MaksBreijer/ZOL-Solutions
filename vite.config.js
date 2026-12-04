@@ -42,7 +42,7 @@ function htmlAttribute(value) {
 }
 
 // Zet de gedeelde navigatie en footer (homepage-ontwerp) in elke publieke pagina.
-const chromeSkip = ['/ideeen/', '/ideeen/live/', '/admin/', '/zolsolutions/admin/', '/meting/', '/nieuw/']
+const chromeSkip = ['/admin/', '/zolsolutions/admin/', '/meting/', '/nieuw/']
 function chromePlugin() {
   return {
     name: 'zol-chrome',
@@ -269,8 +269,6 @@ export default defineConfig({
         measurement: resolve(import.meta.dirname, 'meting/index.html'),
         campaignHeelPain: resolve(import.meta.dirname, 'hielpijn-kind-sport/index.html'),
         heelPainChild: resolve(import.meta.dirname, 'hielpijn-kind/index.html'),
-        ideas: resolve(import.meta.dirname, 'ideeen/index.html'),
-        ideasLive: resolve(import.meta.dirname, 'ideeen/live/index.html'),
         admin: resolve(import.meta.dirname, 'admin/index.html'),
         adminAlias: resolve(import.meta.dirname, 'zolsolutions/admin/index.html'),
       },
