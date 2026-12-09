@@ -1,3 +1,4 @@
+import './motion.js'
 import { hasAnalyticsConsent } from './cookie-consent.js'
 import { disableGoogleAnalytics, enableGoogleAnalytics, trackGoogleAnalyticsEvent } from './google-analytics.js'
 import { disableMetaPixel, enableMetaPixel, trackMetaPixelEvent } from './meta-pixel.js'

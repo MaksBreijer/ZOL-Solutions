@@ -1,0 +1,24 @@
+/* Kleine micro-animaties; ontwerp blijft gelijk. Uit bij "verminder beweging". */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .hero-cta, .buybar-btn, button:not(:disabled) {
+    transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), translate .3s cubic-bezier(.22, 1, .36, 1);
+  }
+  .btn:active, .hero-cta:active, .buybar:active .buybar-btn, button:not(:disabled):active {
+    transform: scale(.96);
+    transition-duration: .08s;
+  }
+
+  .motion-magnetic { translate: var(--mx, 0px) var(--my, 0px); }
+
+  details > :not(summary) { transition: opacity .25s ease; }
+  details.motion-anim { overflow: hidden; transition: height .3s cubic-bezier(.22, 1, .36, 1); }
+  details:not([open]) > :not(summary) { opacity: 0; }
+
+  .motion-spot { position: relative; isolation: isolate; }
+  .motion-spot::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+    background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), rgba(243, 112, 33, .12), transparent 70%);
+    opacity: 0; transition: opacity .3s ease;
+  }
+  .motion-spot:hover::after { opacity: 1; }
+}
