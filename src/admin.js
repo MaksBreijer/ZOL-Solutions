@@ -182,6 +182,7 @@ function purchaseReminderStatus(customer, orders = state.orders, emails = state.
   const sent = `${count} van 3 verstuurd`
   if (bought) return { tone: 'done', label: 'Gekocht', detail: count ? `Reeks gestopt na ${count} ${count === 1 ? 'mail' : 'mails'}` : 'Geen herinnering nodig', last }
   if (!customer?.marketing_opt_in || customer?.marketing_unsubscribed_at) return { tone: 'off', label: 'Geen', detail: customer?.marketing_unsubscribed_at ? 'Afgemeld' : 'Geen toestemming', last }
+  if (count > 3) return { tone: 'active', label: `${count} verstuurd`, detail: 'Daarna maandelijks zolang de code ongebruikt is', last }
   if (count >= 3) return { tone: 'done', label: sent, detail: 'Reeks afgerond', last }
   return { tone: 'active', label: sent, detail: `Volgende: ${['na een half uur', 'na 1 dag', 'na 3 dagen'][count]}`, last }
 }

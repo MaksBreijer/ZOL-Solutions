@@ -111,6 +111,13 @@ ${logo}${p(copy.greeting)}${p(copy.intro)}${code}${p(about)}${photo}${p(sizing)}
       const dedupeKey = `purchase-reminder-${row.customer_id}-${copy.step}`
       const attemptAt = new Date().toISOString()
 
+      // Al verstuurd maar de teller niet bijgewerkt: alleen de teller herstellen, nooit nogmaals mailen.
+      const { data: earlier, error: earlierError } = await db.from("email_messages").select("sent_at").eq("dedupe_key", dedupeKey).eq("status", "sent").maybeSingle()
+      if (earlierError || earlier) {
+        if (earlier) await db.from("customers").update({ purchase_reminder_count: copy.step, purchase_reminder_last_sent_at: earlier.sent_at }).eq("id", row.customer_id)
+        continue
+      }
+
       const log = await logEmail(db, { kind: "welcome_reminder", recipient_email: row.email, customer_id: row.customer_id, subject: copy.subject, body_preview: copy.weekly ? `Maandelijkse herinnering (${copy.step}): code nog ongebruikt` : `Herinnering ${copy.step} van 3: nog geen aankoop`, dedupe_key: dedupeKey })
       try {
         const sent = await sendEmail({
@@ -126,7 +133,8 @@ ${logo}${p(copy.greeting)}${p(copy.intro)}${code}${p(about)}${photo}${p(sizing)}
           config,
         })
         await markEmail(db, log.id, { status: "sent", providerId: sent.id })
-        await db.from("customers").update({ purchase_reminder_count: copy.step, purchase_reminder_attempt_at: null, purchase_reminder_last_sent_at: new Date().toISOString() }).eq("id", row.customer_id)
+        const { error: countError } = await db.from("customers").update({ purchase_reminder_count: copy.step, purchase_reminder_attempt_at: null, purchase_reminder_last_sent_at: new Date().toISOString() }).eq("id", row.customer_id)
+        if (countError) console.error("Herinneringsteller niet bijgewerkt", row.customer_id, countError.message)
         results.push({ step: copy.step, status: "sent" })
       } catch (sendError) {
         const message = sendError instanceof Error ? sendError.message : "Herinnering kon niet worden verstuurd."

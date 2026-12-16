@@ -160,3 +160,24 @@ test('na live-wijziging: eerste herinnering na een week, daarna maandelijks', as
     assert.deepEqual(await due(db), [{ email: 'week@example.invalid', reminder_number: 2, code: null }])
   } finally { await db.close() }
 })
+
+test('na de vierde mail loopt de teller door en volgt er pas een maand later weer een', async () => {
+  const db = await createDatabase()
+  try {
+    await db.exec(`create table email_messages(customer_id uuid, kind text, status text, dedupe_key text, sent_at timestamptz, created_at timestamptz)`)
+    for (const name of ['20261116140000_weekly_discount_reminders', '20261216120000_monthly_discount_reminders']) {
+      await db.exec(readFileSync(new URL(`../supabase/migrations/${name}.sql`, import.meta.url), 'utf8'))
+    }
+    await db.exec(`delete from customers`)
+    await addCustomer(db, 'vast@example.invalid', '60 days')
+    await db.exec(`update customers set purchase_reminder_count = 3, purchase_reminder_last_sent_at = now() - interval '40 days';
+      insert into discounts(code, issued_to_email, ends_at) values ('VAST-AB12', 'vast@example.invalid', now() + interval '14 days');
+      insert into email_messages select id, 'welcome_reminder', 'sent', 'purchase-reminder-' || id || '-4', now(), now() - interval '25 days' from customers`)
+    await assert.rejects(db.exec(`update customers set purchase_reminder_count = 4`))
+
+    await db.exec(readFileSync(new URL('../supabase/migrations/20261216130000_fix_daily_reminder_loop.sql', import.meta.url), 'utf8'))
+    assert.deepEqual(await due(db), [])
+    await db.exec(`update customers set purchase_reminder_last_sent_at = now() - interval '32 days'`)
+    assert.deepEqual(await due(db), [{ email: 'vast@example.invalid', reminder_number: 5, code: 'VAST-AB12' }])
+  } finally { await db.close() }
+})
