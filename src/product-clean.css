@@ -1,0 +1,48 @@
+/* Rustige productpagina: één gecentreerde kolom, haarlijnen in plaats van kaarten. */
+body.product-page .product-detail-hero.tp-hero { display:block; width:100%; max-width:none; margin:0; padding:96px 0 64px; background:#fff; }
+body.product-page .tp-hero .tp-media { position:static; max-width:760px; margin:0 auto; padding:0 20px; }
+body.product-page .tp-hero .tp-gallery { display:flex; flex-direction:column; gap:12px; }
+body.product-page .tp-hero .tp-stage { order:0; }
+body.product-page .tp-hero .tp-stage figure { aspect-ratio:4 / 3; margin:0; }
+body.product-page .tp-hero .tp-stage img { width:100%; height:100%; object-fit:cover; border-radius:4px; }
+body.product-page .tp-hero .tp-stage :is(.tp-track, figure) { border-radius:4px; }
+body.product-page .tp-hero .tp-thumbs { order:1; flex-direction:row; justify-content:center; gap:8px; }
+body.product-page .tp-hero .tp-thumbs button { width:64px; border-radius:4px; border-width:1px; }
+body.product-page .tp-hero .tp-thumbs img { height:52px; }
+body.product-page .tp-hero .tp-trust { justify-content:center; flex-wrap:wrap; margin-top:18px; }
+
+body.product-page .tp-hero .tp-buy { max-width:640px; margin:40px auto 0; padding:0 20px; }
+body.product-page .tp-buy :is(.tp-rating, .tp-price, .pp-lead, .product-klarna, .tp-delivery) { text-align:center; justify-content:center; }
+body.product-page .tp-buy .tp-rating { display:flex; }
+body.product-page .tp-buy h1.pp-h1 { text-align:center; font-size:clamp(2rem, 3vw, 2.7rem); }
+body.product-page .tp-buy .tp-checks { width:fit-content; margin-inline:auto; }
+body.product-page .tp-buy .size-selector label span,
+body.product-page .tp-buy .bundle-option,
+body.product-page .tp-buy .pp-actions .button--primary { border-radius:4px; box-shadow:none; }
+body.product-page .tp-buy .stock-status { text-align:center; }
+
+/* Uitklappers: kopje in hoofdletters met haarlijn en een pijltje. */
+body.product-page .tp-buy .tp-details { margin-top:32px; border-top:1px solid #e3e6ea; }
+body.product-page .tp-buy .tp-details details { border:0; border-bottom:1px solid #e3e6ea; border-radius:0; background:none; }
+body.product-page .tp-buy .tp-details summary { display:flex; align-items:center; justify-content:space-between; padding:18px 0; list-style:none; font:700 17px var(--heading); letter-spacing:.06em; text-transform:uppercase; }
+body.product-page .tp-buy .tp-details summary::-webkit-details-marker { display:none; }
+body.product-page .tp-buy .tp-details summary::after { content:''; width:8px; height:8px; border:solid var(--orange); border-width:0 2px 2px 0; transform:rotate(45deg); transition:transform .2s; position:static; }
+body.product-page .tp-buy .tp-details details[open] summary::after { transform:rotate(225deg); }
+
+/* Rest van de pagina even vlak. */
+body.product-page main :is(.tp-benefit-grid > *, .pp-voices-grid > *, .tp-table-wrap, .pp-how-media, .pp-how-media img, .size-table, .product-review-item, .product-review-form-card) { border-radius:4px; box-shadow:none; }
+
+/* Vaste bestelbalk onderin, zodra de grote knoppen uit beeld zijn. */
+.pc-bar { position:fixed; inset:auto 0 0; z-index:40; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 24px calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid #e3e6ea; }
+.pc-bar[hidden], html.cookie-consent-open .pc-bar { display:none; }
+.pc-bar p { margin:0; color:var(--blue-deep); line-height:1.3; }
+.pc-bar strong { display:block; font:700 18px var(--heading); }
+.pc-bar small { font-size:14px; }
+.pc-bar button { min-width:220px; min-height:48px; border:0; border-radius:4px; background:var(--blue); color:#fff; font:700 15px var(--body); cursor:pointer; }
+.pc-bar button:disabled { opacity:.5; cursor:default; }
+body.product-page.has-pc-bar { padding-bottom:76px; }
+/* Op telefoons staat er al een bestelknop onderin. */
+@media (max-width:640px) {
+  .pc-bar { display:none; }
+  body.product-page.has-pc-bar { padding-bottom:0; }
+}

@@ -1,3 +1,4 @@
+import './product-buybar.js'
 // Productgalerij: miniaturen links, grote foto met pijlen, swipen op telefoons.
 const gallery = document.querySelector('[data-tp-gallery]')
 
