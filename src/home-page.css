@@ -571,3 +571,22 @@ section.s + section.s { border-top: 1px solid var(--line); }
   .intro-grid > div:first-child { border-top: 0; padding-top: 0; }
   .steps-list li { padding-right: 0; }
 }
+
+/* Rustig bestelblok: één foto, alleen wat je nodig hebt om te bestellen. */
+.spot { grid-template-columns: 1fr 1fr; gap: 56px; width: min(1120px, 100% - 40px); margin: 0 auto; padding: 64px 0; align-items: center; background: none; }
+.spot::before, .spot::after { display: none; }
+.spot-pics { display: block; }
+.spot-pics img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.spot-info { position: static; }
+.spot-info h2 { font-size: clamp(32px, 3.2vw, 42px); }
+.spot-rating { font-size: 14px; }
+.spot-lead, .spot-info .spot-lead { font-size: 17px; line-height: 1.55; margin-bottom: 24px; }
+.spot-sizes { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.spot-buy { border-radius: 4px; }
+.spot-strip { font-size: 13px; }
+@media (max-width: 900px) {
+  .spot { grid-template-columns: 1fr; gap: 24px; padding: 44px 0; }
+  .spot-pics { display: block; overflow: visible; }
+  .spot-pics img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 520px) { .spot-sizes { grid-template-columns: repeat(3, 1fr); } }
