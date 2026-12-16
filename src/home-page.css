@@ -532,3 +532,42 @@
 .herken-more a { color: var(--brand); border-bottom: 1px solid currentColor; white-space: nowrap; }
 @media (max-width: 760px) { .herken-grid { grid-template-columns: 1fr; } }
 @media (min-width: 1400px) { .herken-item p, .herken-more { font-size: 20px; } }
+
+/* Compacter en strakker: één doorlopend verhaal met minder lucht. */
+.hero { min-height: min(720px, 86vh); }
+.hero-inner { padding: 120px 0 64px; }
+.hero h1 { font-size: clamp(38px, 4.4vw, 60px); margin: 16px 0; }
+.wrap { width: min(1120px, 100% - 40px); }
+section.s { padding: 64px 0; }
+section.s + section.s { border-top: 1px solid var(--line); }
+.head { margin-bottom: 32px; }
+.head h2, .solution h2, .story h2, .anatomy h2, .sideline-head h2 { font-size: clamp(30px, 3.2vw, 42px); }
+.solution, .anatomy { gap: 48px; }
+.sideline { max-width: 940px; margin-inline: auto; }
+.sideline-photo { max-height: 520px; object-fit: cover; }
+.story { grid-template-columns: .7fr 1.3fr; gap: 48px; }
+.partners { padding: 36px 0; }
+.tagband { min-height: 200px; }
+.review, .card, .faq details, .story details, .blueprint, .rating, .story-media { border-radius: 6px; }
+
+.intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.intro-grid > div { padding: 0 32px; border-left: 1px solid var(--line); }
+.intro-grid > div:first-child { border-left: 0; padding-left: 0; }
+.intro-grid h2 { font-size: clamp(26px, 2.6vw, 32px); margin: 4px 0 8px; }
+.intro-grid p { margin: 0; color: var(--muted); }
+.intro-grid .eyebrow { color: var(--accent); }
+
+.steps-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--brand); }
+.steps-list li { padding: 20px 24px 0 0; }
+.steps-list h3 { font-size: 24px; margin-bottom: 6px; }
+.steps-list p { margin: 0; color: var(--muted); }
+.steps-cta { text-align: center; margin: 32px 0 0; }
+
+@media (max-width: 760px) {
+  .hero { min-height: 100svh; }
+  section.s { padding: 44px 0; }
+  .intro-grid, .steps-list, .story { grid-template-columns: 1fr; }
+  .intro-grid > div { padding: 20px 0; border-left: 0; border-top: 1px solid var(--line); }
+  .intro-grid > div:first-child { border-top: 0; padding-top: 0; }
+  .steps-list li { padding-right: 0; }
+}
