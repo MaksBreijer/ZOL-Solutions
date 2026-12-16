@@ -5170,6 +5170,7 @@ a.media-chip:focus-visible {
 .knowledge-hero p:not(.section-index) { max-width:720px; margin:0; color:rgba(255,255,255,.72); font-size:clamp(18px,2vw,23px); line-height:1.6; }
 .article-shell { width:min(1440px,calc(100% - 44px)); margin:0 auto; padding:clamp(64px,9vw,130px) 0; display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:clamp(50px,8vw,120px); }
 .article-content { max-width:780px; }
+.founder-video { display:block; width:min(100%,380px); margin:0 auto 28px; border-radius:18px; background:#102b4a; }
 .article-meta { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px; color:var(--muted)!important; font-size:14px!important; font-weight:700; letter-spacing:.02em; }
 .article-content h2 { margin:55px 0 18px; color:var(--blue-deep); font:700 clamp(40px,5vw,66px)/.95 var(--heading); text-transform:uppercase; }
 .article-content h3 { margin:34px 0 12px; color:var(--blue-deep); font:700 29px/1 var(--heading); text-transform:uppercase; }
