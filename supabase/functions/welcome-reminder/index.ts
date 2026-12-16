@@ -2,8 +2,8 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { adminClient, escapeEmailHtml, getEmailConfig, logEmail, markEmail, sendEmail } from "../_shared/email.ts"
 import { purchaseReminderCopy } from "../_shared/purchase-reminder.js"
 
-// Herinnert aanmelders die nog niets hebben gekocht: na een half uur, een dag en drie dagen,
-// daarna wekelijks zolang hun 10%-code ongebruikt is.
+// Herinnert aanmelders die nog niets hebben gekocht: na een week, daarna maximaal 1 keer per maand
+// (na de derde mail alleen zolang hun 10%-code ongebruikt is).
 // Wordt elke tien minuten door pg_cron aangeroepen; wie aan de beurt is bepaalt due_purchase_reminders.
 Deno.serve(async (request) => {
   if (request.method !== "POST") return Response.json({ error: "Method not allowed" }, { status: 405 })
@@ -111,7 +111,7 @@ ${logo}${p(copy.greeting)}${p(copy.intro)}${code}${p(about)}${photo}${p(sizing)}
       const dedupeKey = `purchase-reminder-${row.customer_id}-${copy.step}`
       const attemptAt = new Date().toISOString()
 
-      const log = await logEmail(db, { kind: "welcome_reminder", recipient_email: row.email, customer_id: row.customer_id, subject: copy.subject, body_preview: copy.weekly ? `Wekelijkse herinnering (${copy.step}): code nog ongebruikt` : `Herinnering ${copy.step} van 3: nog geen aankoop`, dedupe_key: dedupeKey })
+      const log = await logEmail(db, { kind: "welcome_reminder", recipient_email: row.email, customer_id: row.customer_id, subject: copy.subject, body_preview: copy.weekly ? `Maandelijkse herinnering (${copy.step}): code nog ongebruikt` : `Herinnering ${copy.step} van 3: nog geen aankoop`, dedupe_key: dedupeKey })
       try {
         const sent = await sendEmail({
           to: row.email,
